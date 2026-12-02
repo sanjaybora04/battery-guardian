@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist gettext-domain="battery-guardian">
+  <schema id="org.gnome.shell.extensions.battery-guardian"
+          path="/org/gnome/shell/extensions/battery-guardian/">
+
+    <!-- Thresholds -->
+    <key name="low-threshold" type="i">
+      <range min="5" max="90"/>
+      <default>20</default>
+      <summary>Low battery threshold percentage</summary>
+      <description>Battery percentage below or at which a low battery alert is triggered while discharging.</description>
+    </key>
+
+    <key name="critical-threshold" type="i">
+      <range min="2" max="50"/>
+      <default>10</default>
+      <summary>Critical battery threshold percentage</summary>
+      <description>Battery percentage below or at which a critical battery alert is triggered while discharging.</description>
+    </key>
+
+    <key name="high-threshold" type="i">
+      <range min="50" max="100"/>
+      <default>80</default>
+      <summary>High charge threshold percentage</summary>
+      <description>Battery percentage at or above which a high charge alert is triggered while charging.</description>
+    </key>
+
+    <key name="hysteresis-margin" type="i">
+      <range min="1" max="15"/>
+      <default>3</default>
+      <summary>Threshold re-arming hysteresis margin</summary>
+      <description>Percentage buffer required to re-arm an alert after a threshold has been crossed.</description>
+    </key>
+
+    <!-- Notifications -->
+    <key name="enable-notifications" type="b">
+      <default>true</default>
+      <summary>Enable battery notifications</summary>
+      <description>Master toggle for desktop notifications.</description>
+    </key>
+
+    <key name="notify-on-discharging" type="b">
+      <default>true</default>
+      <summary>Notify on low/critical battery while discharging</summary>
+      <description>Send desktop notifications when battery crosses low or critical thresholds while discharging.</description>
+    </key>
+
+    <key name="notify-on-charging" type="b">
+      <default>true</default>
+      <summary>Notify on high battery while charging</summary>
+      <description>Send desktop notifications when battery reaches the high threshold while charging.</description>
+    </key>
+
+    <key name="notify-on-full" type="b">
+      <default>true</default>
+      <summary>Notify when fully charged</summary>
+      <description>Send a desktop notification when the battery reaches a fully charged state.</description>
+    </key>
+
+    <key name="enable-sound" type="b">
+      <default>true</default>
+      <summary>Enable notification sound alerts</summary>
+      <description>Play a theme sound alert when battery threshold notifications are shown.</description>
+    </key>
+
+    <!-- Icon Appearance -->
+    <key name="enable-icon-coloring" type="b">
+      <default>true</default>
+      <summary>Enable battery icon color customization</summary>
+      <description>Recolor the native GNOME Shell top-bar battery icon based on battery condition.</description>
+    </key>
+
+    <!-- Hardware Charging Control -->
+    <key name="enable-hardware-charge-limit" type="b">
+      <default>false</default>
+      <summary>Enable hardware charging thresholds</summary>
+      <description>Apply hardware charge start and stop thresholds via sysfs when supported by the system.</description>
+    </key>
+
+    <key name="hardware-charge-start-threshold" type="i">
+      <range min="10" max="95"/>
+      <default>75</default>
+      <summary>Hardware charge start threshold</summary>
+      <description>Percentage below which hardware charging begins.</description>
+    </key>
+
+    <key name="hardware-charge-stop-threshold" type="i">
+      <range min="20" max="100"/>
+      <default>80</default>
+      <summary>Hardware charge stop threshold</summary>
+      <description>Percentage at which hardware charging stops.</description>
+    </key>
+
+  </schema>
+</schemalist>

@@ -1,0 +1,12 @@
+{
+  "uuid": "battery-guardian@sanjay.github.io",
+  "name": "Battery Guardian",
+  "description": "Monitor battery thresholds, customize the native GNOME battery icon color, receive smart notifications, and optionally manage hardware charging limits.",
+  "shell-version": [
+    "50"
+  ],
+  "settings-schema": "org.gnome.shell.extensions.battery-guardian",
+  "gettext-domain": "battery-guardian",
+  "version": 1,
+  "url": "https://github.com/sanjay/battery-guardian"
+}

@@ -1,0 +1,38 @@
+/* Battery Guardian — Native Panel Battery Icon Styling */
+
+#panel .panel-button .system-status-icon.battery-guardian-critical,
+#panel .power-status .battery-guardian-critical {
+    color: #e01b24;
+}
+
+#panel .panel-button .system-status-icon.battery-guardian-low,
+#panel .power-status .battery-guardian-low {
+    color: #ff7800;
+}
+
+#panel .panel-button .system-status-icon.battery-guardian-high,
+#panel .power-status .battery-guardian-high {
+    color: #33d17a;
+}
+
+#panel .panel-button .system-status-icon.battery-guardian-full,
+#panel .power-status .battery-guardian-full {
+    color: #2ec27e;
+}
+
+/* Quick Settings PowerToggle icon styling */
+.power-item StIcon.battery-guardian-critical {
+    color: #e01b24;
+}
+
+.power-item StIcon.battery-guardian-low {
+    color: #ff7800;
+}
+
+.power-item StIcon.battery-guardian-high {
+    color: #33d17a;
+}
+
+.power-item StIcon.battery-guardian-full {
+    color: #2ec27e;
+}
