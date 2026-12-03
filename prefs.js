@@ -4,7 +4,6 @@ import Gtk from 'gi://Gtk?version=4.0';
 
 import {ExtensionPreferences} from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
 
-import {ChargingController} from './src/chargingController.js';
 import {SETTINGS_KEYS, validateSettingsConfig} from './src/settingsManager.js';
 
 /**
@@ -67,9 +66,8 @@ function createSliderRow(settings, {key, title, subtitle, min, max, step = 1}) {
 export default class BatteryGuardianPreferences extends ExtensionPreferences {
     fillPreferencesWindow(window) {
         const settings = this.getSettings();
-        const chargingController = new ChargingController();
 
-        window.set_default_size(680, 680);
+        window.set_default_size(640, 620);
         window.set_title('Battery Guardian');
 
         // ------------------------------------------------------------------
@@ -80,7 +78,6 @@ export default class BatteryGuardianPreferences extends ExtensionPreferences {
             icon_name: 'preferences-system-power-symbolic',
         });
 
-        // Validation Banner (shown inside General group when invalid)
         const validationBanner = new Adw.Banner({
             title: '',
             revealed: false,
@@ -209,102 +206,13 @@ export default class BatteryGuardianPreferences extends ExtensionPreferences {
         window.add(mainPage);
 
         // ------------------------------------------------------------------
-        // Page 2: Icon Appearance & Hardware Charging Control
-        // ------------------------------------------------------------------
-        const hardwarePage = new Adw.PreferencesPage({
-            title: 'Icon & Hardware',
-            icon_name: 'battery-good-symbolic',
-        });
-
-        // 4. Icon Appearance
-        const iconGroup = new Adw.PreferencesGroup({
-            title: 'Icon Appearance',
-            description: 'Customize the existing GNOME top-bar battery icon color without adding duplicate icons.',
-        });
-
-        const iconColorRow = new Adw.SwitchRow({
-            title: 'Colorize Native Battery Icon',
-            subtitle: 'Red (Critical) • Orange (Low) • Default (Normal) • Green (High / Full)',
-        });
-        settings.bind(
-            SETTINGS_KEYS.ENABLE_ICON_COLORING,
-            iconColorRow,
-            'active',
-            Gio.SettingsBindFlags.DEFAULT
-        );
-        iconGroup.add(iconColorRow);
-        hardwarePage.add(iconGroup);
-
-        // 5. Hardware Charging Control
-        const hwCap = chargingController.detectCapability();
-        const hwGroup = new Adw.PreferencesGroup({
-            title: 'Hardware Charging Control',
-            description: 'Optional firmware/kernel charge limit. Software alerts above only notify you; hardware limits physically stop charging when supported by your laptop.',
-        });
-
-        const hwStatusRow = new Adw.ActionRow({
-            title: hwCap.supported
-                ? `Hardware Support Detected (${hwCap.batteryName})`
-                : 'Hardware Charge Control Unsupported',
-            subtitle: hwCap.statusMessage,
-        });
-        hwGroup.add(hwStatusRow);
-
-        const hwEnableRow = new Adw.SwitchRow({
-            title: 'Enable Hardware Charge Limit',
-            subtitle: hwCap.writable
-                ? 'Apply start and stop charging thresholds to hardware'
-                : 'Unavailable: requires supported hardware and writable sysfs attributes',
-            sensitive: hwCap.supported && hwCap.writable,
-        });
-        settings.bind(
-            SETTINGS_KEYS.ENABLE_HARDWARE_CHARGE_LIMIT,
-            hwEnableRow,
-            'active',
-            Gio.SettingsBindFlags.DEFAULT
-        );
-        hwGroup.add(hwEnableRow);
-
-        const hwStartRow = createSliderRow(settings, {
-            key: SETTINGS_KEYS.HARDWARE_CHARGE_START,
-            title: 'Charge Start Threshold',
-            subtitle: 'Resume charging when battery drops below this level',
-            min: 10,
-            max: 95,
-        });
-        hwStartRow.row.set_sensitive(hwCap.supported && hwCap.hasStartThreshold);
-        hwGroup.add(hwStartRow.row);
-
-        const hwStopRow = createSliderRow(settings, {
-            key: SETTINGS_KEYS.HARDWARE_CHARGE_STOP,
-            title: 'Charge Stop Threshold',
-            subtitle: 'Stop charging when battery reaches this level',
-            min: 20,
-            max: 100,
-        });
-        hwStopRow.row.set_sensitive(hwCap.supported && hwCap.hasStopThreshold);
-        hwGroup.add(hwStopRow.row);
-
-        if (hwCap.supported && (hwCap.startThreshold !== null || hwCap.stopThreshold !== null)) {
-            const currentHwRow = new Adw.ActionRow({
-                title: 'Current Hardware Thresholds',
-                subtitle: `Start: ${hwCap.startThreshold ?? 'N/A'}%  •  Stop: ${hwCap.stopThreshold ?? 'N/A'}%`,
-            });
-            hwGroup.add(currentHwRow);
-        }
-
-        hardwarePage.add(hwGroup);
-        window.add(hardwarePage);
-
-        // ------------------------------------------------------------------
-        // Page 3: About
+        // Page 2: About
         // ------------------------------------------------------------------
         const aboutPage = new Adw.PreferencesPage({
             title: 'About',
             icon_name: 'help-about-symbolic',
         });
 
-        // 6. About
         const aboutGroup = new Adw.PreferencesGroup({
             title: 'About Battery Guardian',
         });
@@ -312,11 +220,6 @@ export default class BatteryGuardianPreferences extends ExtensionPreferences {
         aboutGroup.add(new Adw.ActionRow({
             title: 'Battery Guardian',
             subtitle: `Version ${this.metadata.version ?? 1} • Target GNOME Shell ${(this.metadata['shell-version'] ?? []).join(', ')}`,
-        }));
-
-        aboutGroup.add(new Adw.ActionRow({
-            title: 'Software Alerts vs Hardware Charge Limits',
-            subtitle: 'Software alerts monitor UPower over D-Bus and notify you when thresholds are crossed. Hardware charge limits write directly to kernel power_supply sysfs attributes when supported by your laptop firmware.',
         }));
 
         aboutGroup.add(new Adw.ActionRow({
@@ -336,8 +239,6 @@ export default class BatteryGuardianPreferences extends ExtensionPreferences {
                 lowThreshold: settings.get_int(SETTINGS_KEYS.LOW_THRESHOLD),
                 highThreshold: settings.get_int(SETTINGS_KEYS.HIGH_THRESHOLD),
                 hysteresisMargin: settings.get_int(SETTINGS_KEYS.HYSTERESIS_MARGIN),
-                hardwareChargeStart: settings.get_int(SETTINGS_KEYS.HARDWARE_CHARGE_START),
-                hardwareChargeStop: settings.get_int(SETTINGS_KEYS.HARDWARE_CHARGE_STOP),
             };
             const {valid, errors} = validateSettingsConfig(config);
             validationBanner.set_title(errors.join(' '));

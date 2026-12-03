@@ -13,7 +13,6 @@ function defaultConfig(overrides = {}) {
         notifyOnCharging: true,
         notifyOnFull: true,
         enableSound: true,
-        enableIconColoring: true,
         ...overrides,
     };
 }

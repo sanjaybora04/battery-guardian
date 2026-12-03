@@ -13,9 +13,6 @@ const STANDALONE_MODULES = [
     '../src/settingsManager.js',
     '../src/thresholdEngine.js',
     '../src/notificationManager.js',
-    '../src/compatibility.js',
-    '../src/batteryIconController.js',
-    '../src/chargingController.js',
 ];
 
 let errors = 0;

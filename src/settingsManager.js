@@ -10,10 +10,6 @@ export const SETTINGS_KEYS = Object.freeze({
     NOTIFY_ON_CHARGING: 'notify-on-charging',
     NOTIFY_ON_FULL: 'notify-on-full',
     ENABLE_SOUND: 'enable-sound',
-    ENABLE_ICON_COLORING: 'enable-icon-coloring',
-    ENABLE_HARDWARE_CHARGE_LIMIT: 'enable-hardware-charge-limit',
-    HARDWARE_CHARGE_START: 'hardware-charge-start-threshold',
-    HARDWARE_CHARGE_STOP: 'hardware-charge-stop-threshold',
 });
 
 /**
@@ -29,8 +25,6 @@ export function validateSettingsConfig(config) {
         lowThreshold,
         highThreshold,
         hysteresisMargin,
-        hardwareChargeStart,
-        hardwareChargeStop,
     } = config;
 
     if (criticalThreshold >= lowThreshold)
@@ -50,11 +44,6 @@ export function validateSettingsConfig(config) {
 
     if (hysteresisMargin !== undefined && (hysteresisMargin < 1 || hysteresisMargin > 15))
         errors.push('Hysteresis margin must be between 1% and 15%.');
-
-    if (hardwareChargeStart !== undefined && hardwareChargeStop !== undefined) {
-        if (hardwareChargeStart >= hardwareChargeStop)
-            errors.push('Hardware charge start threshold must be lower than stop threshold.');
-    }
 
     return {
         valid: errors.length === 0,
@@ -88,12 +77,12 @@ export class SettingsManager {
     }
 
     /**
-     * Read all settings into a plain validated config object.
+     * Read all settings into a plain config object.
      *
      * @returns {object}
      */
     getConfig() {
-        const raw = {
+        return {
             lowThreshold: this._settings.get_int(SETTINGS_KEYS.LOW_THRESHOLD),
             criticalThreshold: this._settings.get_int(SETTINGS_KEYS.CRITICAL_THRESHOLD),
             highThreshold: this._settings.get_int(SETTINGS_KEYS.HIGH_THRESHOLD),
@@ -103,13 +92,7 @@ export class SettingsManager {
             notifyOnCharging: this._settings.get_boolean(SETTINGS_KEYS.NOTIFY_ON_CHARGING),
             notifyOnFull: this._settings.get_boolean(SETTINGS_KEYS.NOTIFY_ON_FULL),
             enableSound: this._settings.get_boolean(SETTINGS_KEYS.ENABLE_SOUND),
-            enableIconColoring: this._settings.get_boolean(SETTINGS_KEYS.ENABLE_ICON_COLORING),
-            enableHardwareChargeLimit: this._settings.get_boolean(SETTINGS_KEYS.ENABLE_HARDWARE_CHARGE_LIMIT),
-            hardwareChargeStart: this._settings.get_int(SETTINGS_KEYS.HARDWARE_CHARGE_START),
-            hardwareChargeStop: this._settings.get_int(SETTINGS_KEYS.HARDWARE_CHARGE_STOP),
         };
-
-        return raw;
     }
 
     /**

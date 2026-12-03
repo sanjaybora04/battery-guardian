@@ -1,7 +1,7 @@
 {
   "uuid": "battery-guardian@sanjay.github.io",
   "name": "Battery Guardian",
-  "description": "Monitor battery thresholds, customize the native GNOME battery icon color, receive smart notifications, and optionally manage hardware charging limits.",
+  "description": "Monitor battery thresholds over UPower D-Bus and receive smart hysteresis-protected desktop notifications.",
   "shell-version": [
     "50"
   ],

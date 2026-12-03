@@ -63,33 +63,5 @@
       <description>Play a theme sound alert when battery threshold notifications are shown.</description>
     </key>
 
-    <!-- Icon Appearance -->
-    <key name="enable-icon-coloring" type="b">
-      <default>true</default>
-      <summary>Enable battery icon color customization</summary>
-      <description>Recolor the native GNOME Shell top-bar battery icon based on battery condition.</description>
-    </key>
-
-    <!-- Hardware Charging Control -->
-    <key name="enable-hardware-charge-limit" type="b">
-      <default>false</default>
-      <summary>Enable hardware charging thresholds</summary>
-      <description>Apply hardware charge start and stop thresholds via sysfs when supported by the system.</description>
-    </key>
-
-    <key name="hardware-charge-start-threshold" type="i">
-      <range min="10" max="95"/>
-      <default>75</default>
-      <summary>Hardware charge start threshold</summary>
-      <description>Percentage below which hardware charging begins.</description>
-    </key>
-
-    <key name="hardware-charge-stop-threshold" type="i">
-      <range min="20" max="100"/>
-      <default>80</default>
-      <summary>Hardware charge stop threshold</summary>
-      <description>Percentage at which hardware charging stops.</description>
-    </key>
-
   </schema>
 </schemalist>
